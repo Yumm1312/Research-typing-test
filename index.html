@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeFlow — Typing Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Type<span>Flow</span></div>
+    <div class="tagline">50 Words · Speed Test</div>
+  </header>
+
+  <!-- Participant ID Banner -->
+  <div class="pid-banner">
+    <label for="pid-input">Participant ID</label>
+    <input id="pid-input" type="text" placeholder="e.g. P001" maxlength="20" autocomplete="off" spellcheck="false">
+    <div class="pid-badge">Session <span id="session-num">1</span></div>
+  </div>
+
+  <!-- Live Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-pill" id="timer-pill">
+      <span class="label">Time</span>
+      <span class="value" id="timer-display">0s</span>
+    </div>
+    <div class="stat-pill">
+      <span class="label">WPM</span>
+      <span class="value" id="wpm-display">—</span>
+    </div>
+    <div class="stat-pill">
+      <span class="label">Acc</span>
+      <span class="value" id="acc-display">—</span>
+    </div>
+    <div class="stat-pill">
+      <span class="label">Errors</span>
+      <span class="value" id="err-display">0</span>
+    </div>
+    <div class="stat-pill">
+      <span class="label">Words</span>
+      <span class="value" id="words-display">0/50</span>
+    </div>
+  </div>
+
+  <!-- Word Display -->
+  <div class="word-display-wrap">
+    <div id="word-display"></div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-wrap">
+    <div id="progress-bar"></div>
+  </div>
+
+  <!-- Input Row -->
+  <div class="input-row">
+    <input id="input-box" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing to begin…">
+    <button id="reset-btn">↺ Reset</button>
+  </div>
+
+  <div class="hint">Press Space after each word · Complete all 50 words to finish</div>
+
+  <!-- Results Overlay -->
+  <div id="results">
+    <div class="results-card">
+      <div class="results-title">Test Complete 🎉</div>
+      <div class="wpm-big" id="r-wpm">0</div>
+      <div class="wpm-unit">words per minute</div>
+      <div class="results-grid">
+        <div class="result-item">
+          <div class="r-label">Accuracy</div>
+          <div class="r-val good" id="r-acc">0%</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">Time Taken</div>
+          <div class="r-val" id="r-time">0s</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">Errors</div>
+          <div class="r-val bad" id="r-err">0</div>
+        </div>
+        <div class="result-item">
+          <div class="r-label">Correct Words</div>
+          <div class="r-val good" id="r-correct">0</div>
+        </div>
+      </div>
+      <button id="play-again">▶ Next Participant</button>
+      <button id="export-csv-btn">⬇ Export CSV</button>
+      <div class="session-count">Sessions recorded: <span id="r-sessions">0</span></div>
+    </div>
+  </div>
+
+  <!-- CSV Export Panel -->
+  <div id="csv-panel">
+    <div class="csv-panel-title">
+      <span>📋 CSV Data — Select All &amp; Copy, or Download</span>
+      <div class="csv-actions">
+        <button class="csv-action-btn success" id="copy-csv-btn">⎘ Copy All</button>
+        <button class="csv-action-btn primary" id="dl-csv-btn">⬇ Download</button>
+      </div>
+    </div>
+    <textarea id="csv-textarea" readonly spellcheck="false"></textarea>
+    <div class="csv-hint">Tip: Click inside the box → Ctrl+A → Ctrl+C to copy, then paste into Excel / Google Sheets / SPSS.</div>
+  </div>
+
+  <!-- Session Log Table -->
+  <div id="session-panel">
+    <div class="session-panel-title">
+      <span>Session Log</span>
+      <button id="dl-csv-main">⬇ Download CSV</button>
+    </div>
+    <div class="session-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Participant ID</th>
+            <th>WPM</th>
+            <th>Accuracy (%)</th>
+            <th>Correct Words</th>
+            <th>Error Words</th>
+            <th>Total Chars Typed</th>
+            <th>Correct Chars</th>
+            <th>Error Chars</th>
+            <th>Time (s)</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="session-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
